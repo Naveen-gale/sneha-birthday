@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -11,77 +13,135 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(-45deg, #fee9f7, #e8f5fe, #fef2e8, #f0ffe8);
-    background-size: 400% 400%;
-    animation: gradientBG 15s ease infinite;
-    font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+    /* Deep midnight purple/black background */
+    background: radial-gradient(circle at 50% 50%, #2a0845, #11001c);
+    font-family: 'Inter', sans-serif;
     overflow: hidden;
     position: relative;
+    color: #ffffff;
+}
+
+/* Glowing background ambient lights */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+    opacity: 0.6;
+    animation: floatGlow 10s infinite alternate;
+}
+
+body::before {
+    background: #ff007a;
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    background: #7928ca;
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -5s;
 }
 
 .cursor {
     width: 20px;
     height: 20px;
-    background: pink;
+    background: #ff007a;
     border-radius: 50%;
     position: fixed;
     pointer-events: none;
-    mix-blend-mode: difference;
-    transition: transform 0.2s;
+    z-index: 9999;
+    box-shadow: 0 0 20px #ff007a;
+    transition: transform 0.1s ease-out;
 }
 
 .container {
     text-align: center;
     z-index: 1;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 4rem 3rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.4s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+    border: 1px solid rgba(255, 0, 122, 0.3);
+    box-shadow: 0 25px 60px rgba(255, 0, 122, 0.15);
 }
 
 h1 {
-    font-size: 3.5rem;
-    color: #ff69b4;
-    text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
-    margin-bottom: 2rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 4rem;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
     opacity: 0;
+    background: linear-gradient(to right, #fff, #ffb1cb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 40px rgba(255, 0, 122, 0.4);
 }
 
 .greeting {
-    font-size: 1.5rem;
-    color: #8a2be2;
+    font-size: 1.25rem;
+    color: #e2e8f0;
+    font-weight: 500;
     margin-bottom: 3rem;
-    min-height: 2em;
+    min-height: 3em;
+    line-height: 1.6;
 }
 
 .cta-button {
-    padding: 1rem 2rem;
-    font-size: 1.2rem;
-    background: linear-gradient(45deg, #ff69b4, #ff99cc);
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(45deg, #ff007a, #7928ca);
     border: none;
     border-radius: 50px;
-    color: white;
+    color: #fff;
     cursor: pointer;
-    box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
-    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 10px 20px rgba(255, 0, 122, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     opacity: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 .cta-button:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 25px rgba(255, 105, 180, 0.7);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(255, 0, 122, 0.5);
+    background: linear-gradient(45deg, #7928ca, #ff007a);
 }
 
 .floating {
     position: absolute;
     pointer-events: none;
     opacity: 0;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.6));
 }
 
-@keyframes gradientBG {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+@keyframes floatGlow {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
 }
 
 @media (max-width: 768px) {
-    h1 { font-size: 2rem; }
-    .greeting { font-size: 1.2rem; }
-    .cta-button { font-size: 1rem; }
+    .container {
+        padding: 3rem 1.5rem;
+        margin: 1.5rem;
+    }
+    h1 { font-size: 2.8rem; }
+    .greeting { font-size: 1.1rem; }
+    .cta-button { font-size: 1rem; padding: 1rem 2rem; }
 }

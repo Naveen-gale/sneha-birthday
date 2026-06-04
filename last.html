@@ -6,42 +6,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Beautiful Memories ✨</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600&family=Dancing+Script:wght@700&display=swap');
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            cursor: none;
         }
 
         body {
             min-height: 100vh;
-            background: linear-gradient(135deg,
-                    #ffd1dc 0%,
-                    #e6e6fa 25%,
-                    #ffefd5 50%,
-                    #e6e6fa 75%,
-                    #ffd1dc 100%);
-            background-size: 400% 400%;
-            animation: gradientFlow 15s ease infinite;
-            font-family: 'Quicksand', sans-serif;
+            background: #0a0a0a;
+            font-family: 'Inter', sans-serif;
             overflow-x: hidden;
-            color: #4a4a4a;
+            color: #ffffff;
+            position: relative;
         }
 
-        @keyframes gradientFlow {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-
-            100% {
-                background-position: 0% 50%;
-            }
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 50%;
+            filter: blur(150px);
+            z-index: 0;
+            opacity: 0.3;
+            pointer-events: none;
         }
+        body::before { background: #ff007a; top: -20vh; left: -20vw; }
+        body::after { background: #7928ca; bottom: -20vh; right: -20vw; }
+
+
 
         /* Enhanced Sparkle Effect */
         .magic-sparkles {
@@ -142,10 +139,13 @@
         }
 
         .welcome h1 {
-            font-family: 'Dancing Script', cursive;
+            font-family: 'Outfit', sans-serif;
             font-size: 4rem;
-            color: #ff69b4;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #ffb1cb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(255, 0, 122, 0.4);
             animation: fadeInScale 2s ease;
         }
 
@@ -170,13 +170,17 @@
         }
 
         .memory-card {
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
             padding: 1.5rem;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             position: relative;
             overflow: hidden;
+            color: #e2e8f0;
         }
 
         .memory-card:hover {
@@ -215,9 +219,12 @@
 
         .memory-date {
             font-family: 'Dancing Script', cursive;
-            color: #ff69b4;
-            font-size: 1.3rem;
+            background: linear-gradient(to right, #ff007a, #7928ca);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.2rem;
             margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(255, 0, 122, 0.2);
         }
 
         .memory-caption {
@@ -230,19 +237,26 @@
         .final-message {
             text-align: center;
             padding: 4rem 2rem;
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
             margin-top: 3rem;
             position: relative;
             z-index: 3;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         }
 
         .final-message h2 {
-            font-family: 'Dancing Script', cursive;
-            font-size: 3rem;
-            color: #ff69b4;
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #ffb1cb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin-bottom: 2rem;
             animation: heartbeat 2s infinite;
+            text-shadow: 0 0 30px rgba(255, 0, 122, 0.3);
         }
 
         @keyframes heartbeat {
@@ -266,22 +280,27 @@
 
         .goodbye-btn {
             display: inline-block;
-            padding: 1rem 2rem;
+            padding: 1.2rem 3rem;
             font-size: 1.2rem;
-            background: linear-gradient(45deg, #ff69b4, #da70d6);
-            color: white;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(45deg, #ff007a, #7928ca);
+            color: #fff;
             border: none;
             border-radius: 50px;
             cursor: pointer;
             text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(255, 0, 122, 0.3);
             animation: float 3s infinite ease-in-out;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
         .goodbye-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 0, 122, 0.5);
+            background: linear-gradient(45deg, #7928ca, #ff007a);
         }
 
         @keyframes float {
@@ -372,24 +391,23 @@
 
     <section class="welcome">
         <h1>Our Beautiful Moments Together</h1>
-        <p>Every moment spent with you has been magical. Let's cherish these precious memories ...</p>
+        <p>Every moment spent with you has been magical. Let's cherish these precious memories of our beautiful friendship...</p>
     </section>
 
     <div class="memory-container">
         <div class="memory-card">
-            <img src="./d1.jpg" alt="First Date" class="memory-img">
+            <img src="./d1.jpg" alt="Sweet Memory" class="memory-img">
             <div class="memory-date">Her Smile Says It All</div>
-            <div class="memory-caption">You’re truly one of the sweetest girls I know, and I feel lucky to have a sis
-                like you.❤️</div>
+            <div class="memory-caption">You’re truly one of the sweetest girls I know, and I feel lucky to have a best friend and sister like you.❤️ - Naveen</div>
         </div>
         <div class="memory-card">
-            <img src="./d2.jpg" alt="Beach Day" class="memory-img">
+            <img src="./d2.jpg" alt="Together Time" class="memory-img">
             <div class="memory-date">Together Vibes</div>
             <div class="memory-caption">May your journey ahead be filled with happiness, success, and endless
                 smiles.😊💕</div>
         </div>
         <div class="memory-card">
-            <img src="./d3.jpg" alt="Movie Night" class="memory-img">
+            <img src="./d3.jpg" alt="Happy Moments" class="memory-img">
             <div class="memory-date">Pretty Soul</div>
             <div class="memory-caption">Keep being the amazing person you are—you make every moment brighter.🌸💖</div>
         </div>
@@ -399,10 +417,10 @@
     <section class="final-message">
         <h2>Thank You for the Memories</h2>
         <p>Every laugh, every chat, and every moment we’ve shared has been truly special.💫<br>
-            I’m so grateful for the bond we have, and for the positivity you always bring into my life.<br>
+            I’m so grateful for the bond we have, and for the positivity you always bring into my life. You are a true friend and the best sister I could ask for!<br>
             On your birthday, I just wish for endless happiness, love, and success to come your way.🌸</p>
         <p>You deserve all the joy in the world—keep shining and spreading your beautiful energy.✨</p>
-        <a href="#" class="goodbye-btn">Until We Meet Again 💝</a>
+        <a href="#" class="goodbye-btn">From your friend, Naveen 💝</a>
     </section>
 </body>
 

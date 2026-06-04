@@ -1,17 +1,16 @@
- // Reasons database
  const reasons = [
     { 
-        text: "You’re such a kind and wonderful person, and I feel lucky to share such a good bond with you. 💖", 
+        text: "You’re such a kind and wonderful person. Having a friend who feels like a sister is the best gift ever! 💖 - Naveen", 
         emoji: "🌟",
         gif: "gif1.gif"
     },
     { 
-        text: "May your day be filled with love, laughter, and endless joy. 🌸 ", 
+        text: "May your day be filled with love, laughter, and endless joy. You deserve all the happiness! 🌸 ", 
         emoji: "💗",
         gif: "gif2.gif"
     },
     { 
-        text: "Wishing you success, happiness, and everything your heart desires. ✨ ", 
+        text: "Wishing you success, happiness, and everything your heart desires. I'll always be here for you like a brother! ✨ ", 
         emoji: "💕",
         gif: "gif1.gif"
     },
@@ -45,13 +44,6 @@ function createReasonCard(reason) {
     card.appendChild(text);
     card.appendChild(gifOverlay);
     
-    gsap.from(card, {
-        opacity: 0,
-        y: 50,
-        duration: 0.5,
-        ease: "back.out"
-    });
-
     return card;
 }
 
@@ -61,16 +53,31 @@ function displayNewReason() {
     isTransitioning = true;
 
     if (currentReasonIndex < reasons.length) {
+        // Keep UI clean by removing the previous card
+        reasonsContainer.innerHTML = '';
+        
         const card = createReasonCard(reasons[currentReasonIndex]);
         reasonsContainer.appendChild(card);
+        
+        // Animate card after it is in the DOM
+        gsap.from(card, {
+            opacity: 0,
+            y: 50,
+            duration: 0.5,
+            ease: "back.out"
+        });
         
         // Update counter
         reasonCounter.textContent = `Reason ${currentReasonIndex + 1} of ${reasons.length}`;
         
         currentReasonIndex++;
 
-        // Check if we should transform the button
+        // Check if we should transform the button and show the ending section
         if (currentReasonIndex === reasons.length) {
+            // Animate the hidden teddy and ending text so it becomes visible!
+            gsap.to('.teddy-hug', { scale: 1, duration: 1, ease: "elastic.out", delay: 0.2 });
+            gsap.to('.ending-text', { opacity: 1, y: 0, duration: 1, delay: 0.4 });
+
             gsap.to(shuffleButton, {
                 scale: 1.1,
                 duration: 0.5,
@@ -78,15 +85,6 @@ function displayNewReason() {
                 onComplete: () => {
                     shuffleButton.textContent = "Enter Our Storylane 💫";
                     shuffleButton.classList.add('story-mode');
-                    shuffleButton.addEventListener('click', () => {
-                        gsap.to('body', {
-                            opacity: 0,
-                            duration: 1,
-                            onComplete: () => {
-                                window.location.href = 'last.html'; // Replace with the actual URL of the next page
-                            }
-                        });
-                    });
                 }
             });
         }
@@ -98,9 +96,14 @@ function displayNewReason() {
             isTransitioning = false;
         }, 500);
     } else {
-        // Handle navigation to new page or section
-        window.location.href = "#storylane";
-        // Or trigger your next page functionality
+        // Trigger smooth transition to the last page
+        gsap.to('body', {
+            opacity: 0,
+            duration: 1,
+            onComplete: () => {
+                window.location.href = 'last.html';
+            }
+        });
     }
 }
 
