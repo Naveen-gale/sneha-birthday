@@ -1,6 +1,6 @@
  const reasons = [
     { 
-        text: "You’re such a kind and wonderful person. Having a friend who feels like a sister is the best gift ever! 💖 - Naveen", 
+        text: "You’re such a kind and wonderful person. Having you as a friend is the best gift ever! 💖 - Naveen", 
         emoji: "🌟",
         gif: "gif1.gif"
     },
@@ -10,7 +10,7 @@
         gif: "gif2.gif"
     },
     { 
-        text: "Wishing you success, happiness, and everything your heart desires. I'll always be here for you like a brother! ✨ ", 
+        text: "Wishing you success, happiness, and everything your heart desires. I'll always be here for you as a true friend! ✨ ", 
         emoji: "💕",
         gif: "gif1.gif"
     },

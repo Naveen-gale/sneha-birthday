@@ -6,7 +6,7 @@ document.addEventListener('mousemove', (e) => {
 });
 
 // Typing effect for greeting
-const greetingText = "Hey! You're not just a friend, you're like a sister to me! Wishing you the happiest birthday ever! 💖 - Yours, Naveen";
+const greetingText = "Hey! You're such a wonderful friend! Wishing you the happiest birthday ever! 💖 - Yours, Naveen";
 const greetingElement = document.querySelector('.greeting');
 let charIndex = 0;
 
